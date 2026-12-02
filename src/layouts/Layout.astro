@@ -5,6 +5,7 @@ import MobileActionbar from '../components/MobileActionbar.astro';
 
 interface Props {
 	title: string;
+	ogTitle?: string;
 	description?: string;
 	lang?: string;
 	canonical?: string;
@@ -17,6 +18,7 @@ interface Props {
 
 const {
   title,
+  ogTitle,
   description = "Top Dentist in Baldwin Park, Downey, La Habra, South Gate, Van Nuys, and Whittier. Liberty Smile Center offers Implants, Braces, Cosmetic & Oral Surgery. 0% Interest Financing available.",
   lang,
   canonical,
@@ -34,6 +36,9 @@ const currentUrl = canonical || `${baseUrl}${currentPath}`;
 const ogImageUrl = image.startsWith('http') ? image : `${baseUrl}${image}`;
 const ogLocale = detectedLang === 'es' ? 'es_US' : 'en_US';
 const ogLocaleAlternate = detectedLang === 'es' ? 'en_US' : 'es_US';
+// iMessage/WhatsApp often truncate or split on " | ", so the share title always
+// leads with the brand name, while <title> stays optimized for search engines.
+const shareTitle = ogTitle || title;
 
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -77,17 +82,18 @@ const esUrl = `${baseUrl}${esPath}`;
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content={type} />
 		<meta property="og:url" content={currentUrl} />
-		<meta property="og:title" content={title} />
+		<meta property="og:title" content={shareTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:site_name" content="Liberty Smile Center" />
 		<meta property="og:locale" content={ogLocale} />
 		<meta property="og:locale:alternate" content={ogLocaleAlternate} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:alt" content={shareTitle} />
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
 		<meta property="twitter:url" content={currentUrl} />
-		<meta property="twitter:title" content={title} />
+		<meta property="twitter:title" content={shareTitle} />
 		<meta property="twitter:description" content={description} />
 		<meta property="twitter:image" content={ogImageUrl} />
 

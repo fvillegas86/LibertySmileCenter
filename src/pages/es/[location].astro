@@ -76,7 +76,7 @@ const pageServices = servicesES.map((svc) => ({
 }));
 ---
 
-<Layout title={locationData.title} description={locationData.description} jsonLd={[schema, breadcrumbSchema]}>
+<Layout title={locationData.title} ogTitle={`Liberty Smile Center | Dentista en ${locationData.name}, CA`} description={locationData.description} jsonLd={[schema, breadcrumbSchema]}>
   <Header />
 
   <main id="main-content">
