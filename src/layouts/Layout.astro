@@ -22,7 +22,7 @@ const {
   description = "Top Dentist in Baldwin Park, Downey, La Habra, South Gate, Van Nuys, and Whittier. Liberty Smile Center offers Implants, Braces, Cosmetic & Oral Surgery. 0% Interest Financing available.",
   lang,
   canonical,
-  image = "/images/dental/share-preview.webp",
+  image = "/images/og/share-logo.jpg",
   type = "website",
   noindex = false,
   jsonLd,
@@ -34,6 +34,9 @@ const baseUrl = "https://libertysmilecenter.com";
 const currentPath = Astro.url.pathname;
 const currentUrl = canonical || `${baseUrl}${currentPath}`;
 const ogImageUrl = image.startsWith('http') ? image : `${baseUrl}${image}`;
+const ogImageExt = (ogImageUrl.split('?')[0].split('.').pop() || '').toLowerCase();
+const ogImageType = ogImageExt === 'png' ? 'image/png' : ogImageExt === 'webp' ? 'image/webp' : 'image/jpeg';
+const isOgCard = ogImageExt === 'jpg' || ogImageExt === 'jpeg';
 const ogLocale = detectedLang === 'es' ? 'es_US' : 'en_US';
 const ogLocaleAlternate = detectedLang === 'es' ? 'en_US' : 'es_US';
 // iMessage/WhatsApp often truncate or split on " | ", so the share title always
@@ -88,6 +91,9 @@ const esUrl = `${baseUrl}${esPath}`;
 		<meta property="og:locale" content={ogLocale} />
 		<meta property="og:locale:alternate" content={ogLocaleAlternate} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:type" content={ogImageType} />
+		{isOgCard && <meta property="og:image:width" content="1200" />}
+		{isOgCard && <meta property="og:image:height" content="630" />}
 		<meta property="og:image:alt" content={shareTitle} />
 
 		<!-- Twitter -->
@@ -96,6 +102,7 @@ const esUrl = `${baseUrl}${esPath}`;
 		<meta property="twitter:title" content={shareTitle} />
 		<meta property="twitter:description" content={description} />
 		<meta property="twitter:image" content={ogImageUrl} />
+		<meta property="twitter:image:alt" content={shareTitle} />
 
 		<!-- Google Tag Manager (Partytown) -->
 		<script type="text/partytown">
